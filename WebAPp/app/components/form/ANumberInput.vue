@@ -44,7 +44,6 @@
 
   const validationRules = computed(() => {
     const rules: Record<string, boolean | number | string[]> = {};
-    rules.numeric = true;
     if (props.required) rules.required = true;
     if (props.integer) rules.integer = true;
     if (props.min !== null) rules.min_value = props.min;

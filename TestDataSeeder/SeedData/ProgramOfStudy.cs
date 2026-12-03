@@ -17,7 +17,7 @@ internal class ProgramOfStudy : ISeeder<ProgramOfStudyEntity>
     public async Task<ProgramOfStudyEntity> SeedAsync()
     {
         var programOfStudyEntity = new ProgramOfStudyEntityBuilder()
-            .WithCode("Seededprogram")
+            .WithCode("420.XX")
             .WithName("Test Program of Study")
             .WithProgramType(ProgramType.DEC)
             .WithMonthsDuration(24)

@@ -154,7 +154,7 @@ public class ProgramOfStudyController(IAddProgramOfStudyUseCase createUseCase,
         return CreatedAtAction(
             nameof(CourseFrameworkController.GetCourseFrameworkByCode),
             "CourseFramework",
-            new { code = courseFramework.Code },
+            new { code = courseFramework.Code.Value },
             courseFramework);
     }
     #endregion

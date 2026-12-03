@@ -10,7 +10,7 @@ public class ProgramOfStudyValidator : AbstractValidator<ProgramOfStudyDTO>
     {
         RuleFor(x => x.Code)
             .NotEmpty()
-            .Matches(@"^\d{3}\.?[A-Z0-9]\d$");
+            .Matches(@"^\d{3}\.?[A-Z0-9]\d\z");
 
         RuleFor(x => x.Name)
             .NotEmpty()
