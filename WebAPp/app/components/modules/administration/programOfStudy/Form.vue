@@ -188,7 +188,7 @@
     "programType.DEC": "Technique",
     "programType.AEC": "Attestation d'études collégiales",
     "programType.PREU": "Préuniversitaire",
-    "code-pattern-message-error": "Le code du programme doit être au format 000.X0 ou XXXX0, où X est un chiffre ou une lettre et 0 un chiffre."
+    "code-pattern-message-error": "Le code du programme doit être au format 000.X0 ou 000.X0, où X est un chiffre ou une lettre et 0 un chiffre."
   }
 }
 </i18n>

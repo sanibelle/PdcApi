@@ -44,11 +44,11 @@
 
   const validationRules = computed(() => {
     const rules: Record<string, boolean | number | string[]> = {};
-
+    rules.numeric = true;
     if (props.required) rules.required = true;
     if (props.integer) rules.integer = true;
-    if (props.min !== null) rules.min = props.min;
-    if (props.max !== null) rules.max = props.max;
+    if (props.min !== null) rules.min_value = props.min;
+    if (props.max !== null) rules.max_value = props.max;
     return rules;
   });
 </script>

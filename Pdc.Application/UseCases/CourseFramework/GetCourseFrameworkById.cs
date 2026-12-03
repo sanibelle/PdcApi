@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Pdc.Application.DTOS.CourseFramework;
+using Pdc.Application.Validators;
 using Pdc.Domain.Exceptions;
 using Pdc.Domain.Interfaces.Repositories;
 using Pdc.Domain.Interfaces.UseCases.CourseFramework;
@@ -11,7 +12,7 @@ public class GetCourseFrameworkById(ICourseFrameworkRepository courseFrameworksR
 {
     public async Task<TrackedCourseFrameworkDTO> Execute(string code)
     {
-        if (!Regex.IsMatch(code, @"^[0-9]{3}-[A-Z0-9]{3}-[A-Z]{2}$"))
+        if (!Regex.IsMatch(code, CreateCourseFrameworkValidator.CODE_REGEX))
         {
             throw new InvalidCodeException($"Code ({code}) does not respect the required format");
         }

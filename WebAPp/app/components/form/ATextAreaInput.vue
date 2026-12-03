@@ -36,6 +36,10 @@
       type: String,
       default: null,
     },
+    patternMessage: {
+      type: String,
+      default: null,
+    },
     errorMessage: {
       type: String,
       default: '',
@@ -54,6 +58,13 @@
     if (props.min) rules.min = props.min;
     if (props.max) rules.max = props.max;
 
+    if (props.pattern) {
+      if (props.patternMessage) {
+        rules.patternWithMessage = [props.pattern, props.patternMessage];
+      } else {
+        rules.regex = [props.pattern];
+      }
+    }
     return rules;
   });
 

@@ -12,7 +12,7 @@ public class CompetencyValidatior : AbstractValidator<CompetencyDTO>
     {
         RuleFor(x => x.Code)
             .NotEmpty()
-            .Matches(@"^0[A-Z0-9]{3}$");
+            .Matches(@"^[A-Z0-9]{4}$");
 
         RuleFor(x => x.StatementOfCompetency)
             .NotEmpty()
