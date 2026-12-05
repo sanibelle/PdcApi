@@ -6,20 +6,20 @@ test.describe("ministerial competency", () => {
   test("Creating a full valid ministerial competency", async ({
     adminPage,
   }) => {
-    await createAndTestCompetency(adminPage, "420.C0");
+    await createAndTestCompetency(adminPage, "00AA");
   });
 
   test("Creating a valid detailed ministerial competency", async ({
     adminPage,
   }) => {
-    await addAndTestDetailsToCompetency(adminPage, "420.C0");
+    await addAndTestDetailsToCompetency(adminPage, "00AA");
   });
 
   test("updating number 1, removing number 2, keeping number 3, adding number 4", async ({
     adminPage,
   }) => {
 
-    await adminPage.goto("/administration/programme/Seededprogram/competence/420.C0");
+    await adminPage.goto("/administration/programme/420.XX/competence/00AA");
     await adminPage.waitForLoadState("networkidle");
     await adminPage.getByTestId("edit-button").first().click();
 
@@ -64,7 +64,7 @@ test.describe("ministerial competency", () => {
     const [response] = await Promise.all([
       adminPage.waitForResponse(
         (response) =>
-          response.url().includes("/420.C0") &&
+          response.url().includes("/00AA") &&
           response.request().method() === "PUT"
       ),
       adminPage.getByTestId("submit-draft-button").first().click(),
@@ -90,7 +90,7 @@ test.describe("ministerial competency", () => {
   test("CRUD complementary informations", async ({
     adminPage,
   }) => {
-    await adminPage.goto("/administration/programme/Seededprogram/competence/420.C0");
+    await adminPage.goto("/administration/programme/420.XX/competence/00AA");
     await adminPage.waitForLoadState("networkidle");
 
     // first add
@@ -148,7 +148,7 @@ test.describe("ministerial competency", () => {
   test("empty complementary information should not submit", async ({
     adminPage,
   }) => {
-    await adminPage.goto("/administration/programme/Seededprogram/competence/420.C0");
+    await adminPage.goto("/administration/programme/420.XX/competence/00AA");
     await adminPage.waitForLoadState("networkidle");
 
     // first add failing.
@@ -175,8 +175,8 @@ test.describe("ministerial competency", () => {
   test("publish competency", async ({
     adminPage,
   }) => {
-    await createAndTestCompetency(adminPage, "420.C1");
-    await addAndTestDetailsToCompetency(adminPage, "420.C1");
+    await createAndTestCompetency(adminPage, "00AB");
+    await addAndTestDetailsToCompetency(adminPage, "00AB");
     await adminPage.getByTestId("approve-this-change-record-button").first().click();
 
     const [response] = await Promise.all([
@@ -194,7 +194,7 @@ test.describe("ministerial competency", () => {
   test("Minor update a published competency", async ({
     adminPage,
   }) => {
-    await adminPage.goto("/administration/programme/Seededprogram/competence/420.C1");
+    await adminPage.goto("/administration/programme/420.XX/competence/00AB");
     await adminPage.waitForLoadState("networkidle");
     await adminPage.locator('.commentable').first().locator('.btn-edit').click();
     await adminPage.locator('.edit-complementary-information textarea').first().fill('minor update');
@@ -257,7 +257,7 @@ test.describe("ministerial competency", () => {
     await adminPage.locator(`input[name="competency.competencyElements[3].performanceCriterias[1].value"]`).fill(`performance criteria that will be deleted`);
     
     await adminPage.getByTestId("submit-draft-button").click();
-    await adminPage.goto("/administration/programme/Seededprogram/competence/tracked"); // TODO remove this when the bug of the change history will be fixed.
+    await adminPage.goto("/administration/programme/420.XX/competence/tracked"); // TODO remove this when the bug of the change history will be fixed.
 
     await assertChangeDetails(adminPage, 6+5, 9+5); 
 
@@ -281,7 +281,7 @@ test.describe("ministerial competency", () => {
     await adminPage.getByTestId("submit-draft-button").click();
     await adminPage.getByTestId("approve-this-change-record-button").first().click();
 
-    await adminPage.goto("/administration/programme/Seededprogram/competence/tracked");
+    await adminPage.goto("/administration/programme/420.XX/competence/tracked");
     await assertChangeDetails(adminPage, 7+4, 5+4); 
 
   });
@@ -333,7 +333,7 @@ test.describe("ministerial competency", () => {
   }
 
   const addAndTestDetailsToCompetency = async (adminPage, code) => {
-    await adminPage.goto("/administration/programme/Seededprogram/competence/" + code.trim());
+    await adminPage.goto("/administration/programme/420.XX/competence/" + code.trim());
     await adminPage.waitForLoadState("networkidle");
     await adminPage.getByTestId("edit-button").first().click();
 
@@ -379,7 +379,7 @@ test.describe("ministerial competency", () => {
     }
 
     // reload page to verify persistence
-    await adminPage.goto("/administration/programme/Seededprogram/competence/" + code);
+    await adminPage.goto("/administration/programme/420.XX/competence/" + code);
     for (let parentIndex = 1; parentIndex <= 3; parentIndex++) {
       // realisation contexts complementary information
       await expect(await adminPage.getByText(`realisation context ${parentIndex}`)).toBeTruthy();
