@@ -157,12 +157,13 @@ test.describe("ministerial competency", () => {
       .filter({ hasText: 'Default value' })
       .locator('.add-comment-btn')
       .click();
-    adminPage.getByTestId("submit-button").first().click()
+    await adminPage.getByTestId("submit-button").first().click()
     await expect(adminPage.locator('.error-message')).toBeVisible();
-
+    
     // now success
     await adminPage.locator('textarea').first().fill('realisationContext1 complementary information 1');
     await adminPage.getByTestId("submit-button").first().click();
+    await expect(adminPage.locator("add-comment-form")).toBeHidden();
 
     // testing update form now
     await adminPage.getByText("realisationContext1 complementary information 1").first().hover();
