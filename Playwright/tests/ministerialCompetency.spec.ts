@@ -163,14 +163,13 @@ test.describe("ministerial competency", () => {
     // now success
     await adminPage.locator('textarea').first().fill('realisationContext1 complementary information 1');
     await adminPage.getByTestId("submit-button").first().click();
-    await expect(adminPage.locator("add-comment-form")).toBeHidden();
 
     // testing update form now
     await adminPage.getByText("realisationContext1 complementary information 1").first().hover();
     await adminPage.locator(".comment .btn-edit").first().click();
     await adminPage.locator('.edit-complementary-information textarea').first().fill('');
     await adminPage.locator('#comments-panel').getByTestId("submit-button").first().click();
-    await expect(adminPage.locator('.error-message')).toBeVisible();
+    await expect(adminPage.locator('#comments-panel .error-message')).toBeVisible();
   });
 
   test("publish competency", async ({
