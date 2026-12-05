@@ -216,8 +216,8 @@ test.describe("ministerial competency", () => {
   test("Create a new version and update it", async ({
     adminPage,
   }) => {
-    await createAndTestCompetency(adminPage, "tracked");
-    await addAndTestDetailsToCompetency(adminPage, "tracked");
+    await createAndTestCompetency(adminPage, "00AD");
+    await addAndTestDetailsToCompetency(adminPage, "00AD");
     await adminPage.getByTestId("approve-this-change-record-button").first().click();
     await adminPage.locator(".modal-footer button[type='submit']").first().click()
   
@@ -257,7 +257,7 @@ test.describe("ministerial competency", () => {
     await adminPage.locator(`input[name="competency.competencyElements[3].performanceCriterias[1].value"]`).fill(`performance criteria that will be deleted`);
     
     await adminPage.getByTestId("submit-draft-button").click();
-    await adminPage.goto("/administration/programme/420.XX/competence/tracked"); // TODO remove this when the bug of the change history will be fixed.
+    await adminPage.goto("/administration/programme/420.XX/competence/00AD"); // TODO remove this when the bug of the change history will be fixed.
 
     await assertChangeDetails(adminPage, 6+5, 9+5); 
 
@@ -281,7 +281,7 @@ test.describe("ministerial competency", () => {
     await adminPage.getByTestId("submit-draft-button").click();
     await adminPage.getByTestId("approve-this-change-record-button").first().click();
 
-    await adminPage.goto("/administration/programme/420.XX/competence/tracked");
+    await adminPage.goto("/administration/programme/420.XX/competence/00AD");
     await assertChangeDetails(adminPage, 7+4, 5+4); 
 
   });
@@ -290,10 +290,8 @@ test.describe("ministerial competency", () => {
     await adminPage.goto("/administration/programmes");
     await adminPage.waitForLoadState("networkidle");
 
-    await adminPage
-      .getByRole("row", { name: "Seededprogram Test Program of" })
-      .getByRole("link")
-      .click();
+    await adminPage.locator("tr td a").first().click();
+
     await adminPage.getByTestId("create-competency-btn").first().click();
 
     // expect the modal to be visible
@@ -396,7 +394,7 @@ test.describe("ministerial competency", () => {
 async function assertChangeDetails(adminPage: Page, nbDeleted: number, nbCreated: number) {
   const [response] = await Promise.all([
     adminPage.waitForResponse(
-      (response) => response.url().includes("/competency/tracked") &&
+      (response) => response.url().includes("/competency/00AD") &&
         response.request().method() === "GET"
     ),
     adminPage.getByTestId("show-change-history-checkbox").first().click()

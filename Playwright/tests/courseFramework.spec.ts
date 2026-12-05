@@ -13,10 +13,7 @@ const createAndTestCourseFramework = async (adminPage: Page, code: string) => {
   await adminPage.goto("/plansCadres");
   await adminPage.waitForLoadState("networkidle");
 
-  await adminPage
-    .getByRole("row", { name: "Seededprogram Test Program of" })
-    .getByRole("link")
-    .click();
+  await adminPage.locator("tr td a").first().click();
   await adminPage.getByTestId("create-course-framework-btn").first().click();
 
   // expect the modal to be visible
