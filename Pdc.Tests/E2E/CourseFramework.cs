@@ -29,7 +29,7 @@ public class CourseFramework : ApiTestBase
     {
         // Arrange
         CreateCourseFrameworkDTO newCourseFramework = new CreateCourseFrameworkDTOBuilder()
-            .WithCode("XX-TEST-XX")
+            .WithCode("420-TES-TT")
             .WithName("Test Course")
             .WithLaboratoryHours(2)
             .WithTheoryHours(3)
@@ -48,7 +48,7 @@ public class CourseFramework : ApiTestBase
         Assert.That(createdCourseFramework, Is.Not.Null);
 
         // Verify it was added to the database
-        HttpResponseMessage getResponse = await _Client.GetAsync($"/api/courseFramework/{createdCourseFramework.Id}");
+        HttpResponseMessage getResponse = await _Client.GetAsync($"/api/courseFramework/{createdCourseFramework.Code.Value}");
         getResponse.EnsureSuccessStatusCode();
         TrackedCourseFrameworkDTO? fetchedCourseFramework = await getResponse.Content.ReadFromJsonAsync<TrackedCourseFrameworkDTO>();
         Assert.That(fetchedCourseFramework, Is.Not.Null);
@@ -68,7 +68,7 @@ public class CourseFramework : ApiTestBase
     {
         // Arrange
         CreateCourseFrameworkDTO newCourseFramework = new CreateCourseFrameworkDTOBuilder()
-            .WithCode("XX-DEL-XX")
+            .WithCode("420-DEL-XX")
             .WithName("Test Course F Del")
             .WithLaboratoryHours(1)
             .WithTheoryHours(2)
@@ -86,7 +86,7 @@ public class CourseFramework : ApiTestBase
         response.EnsureSuccessStatusCode();
 
         // Verify it was delted
-        HttpResponseMessage getResponse = await _Client.GetAsync($"/api/courseFramework/{createdCourseFramework.Id}");
+        HttpResponseMessage getResponse = await _Client.GetAsync($"/api/courseFramework/{createdCourseFramework.Code.Value}");
         getResponse.StatusCode.Should().Be(System.Net.HttpStatusCode.NotFound);
     }
 
@@ -95,7 +95,7 @@ public class CourseFramework : ApiTestBase
     {
         // Arrange
         CreateCourseFrameworkDTO newCourseFramework = new CreateCourseFrameworkDTOBuilder()
-            .WithCode("XX-UPD-XX")
+            .WithCode("420-UPD-XX")
             .WithName("Test Course F update")
             .WithLaboratoryHours(1)
             .WithTheoryHours(2)
@@ -113,7 +113,7 @@ public class CourseFramework : ApiTestBase
         // Arrange
         UpdateCourseFrameworkDTO courseFrameworkDTOToUpdate = new UpdateCourseFrameworkDTOBuilder(createdCourseFramework)
             .WithCompetencyCodes([DataSeeder.CompetencyEntity.Code])
-            .UpdateCode("XX-UPD-01")
+            .UpdateCode("420-UPD-TE")
             .UpdateName("Test Course F update updated")
             .UpdateLaboratoryHours(5)
             .UpdateTheoryHours(5)

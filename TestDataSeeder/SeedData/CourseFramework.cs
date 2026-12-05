@@ -17,7 +17,7 @@ internal class CourseFramework : ISeeder<CourseFrameworkEntity>
     public async Task<CourseFrameworkEntity> SeedAsync()
     {
         var courseFrameworkEntity = new CourseFrameworkEntityBuilder(_programOfStudyEntity)
-            .WithCode("Seeded_cf_code")
+            .WithCode("420-SEE-DE")
             .WithName("Seededcourseframework")
             .Build();
 

@@ -5,10 +5,12 @@ namespace Pdc.Application.Validators;
 
 public class CreateCourseFrameworkValidator : AbstractValidator<CreateCourseFrameworkDTO>
 {
+    public const string CODE_REGEX = @"^[0-9]{3}-[A-Z0-9]{3}-[A-Z]{2}$";
     public CreateCourseFrameworkValidator()
     {
         RuleFor(x => x.Code)
             .NotEmpty()
+            .Matches(CODE_REGEX)
             .MaximumLength(11);
 
         RuleFor(x => x.Name)

@@ -9,7 +9,7 @@ public class UpdateCourseFrameworkValidator : AbstractValidator<UpdateCourseFram
     {
         RuleFor(x => x.Code.Value)
             .NotEmpty()
-            .MaximumLength(11);
+            .Matches(CreateCourseFrameworkValidator.CODE_REGEX);
 
         RuleFor(x => x.Name.Value)
             .NotEmpty()

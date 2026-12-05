@@ -21,7 +21,7 @@ internal class Competency : ISeeder<CompetencyEntity>
             .Build();
         await _context.ChangeRecords.AddAsync(changeRecord);
         _competencyEntity = new CompetencyEntityBuilder(DataSeeder.ProgramOfStudyEntity)
-            .WithCode("SEE.DED")
+            .WithCode("00SU")
             .WithUnits(new UnitsEntity() { WholeUnit = 10 })
             .WithIsMandatory(false)
             .WithIsOptional(true)
