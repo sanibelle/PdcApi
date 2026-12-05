@@ -148,13 +148,13 @@ test.describe("ministerial competency", () => {
   test("empty complementary information should not submit", async ({
     adminPage,
   }) => {
-    await adminPage.goto("/administration/programme/420.XX/competence/00AA");
+    await adminPage.goto("/administration/programme/420.XX/competence/00SU");
     await adminPage.waitForLoadState("networkidle");
 
     // first add failing.
     await adminPage
       .locator('.commentable')
-      .filter({ hasText: 'realisation context 1' })
+      .filter({ hasText: 'Default value' })
       .locator('.add-comment-btn')
       .click();
     adminPage.getByTestId("submit-button").first().click()
