@@ -15,13 +15,13 @@
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
   .top-header {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     background: #d6e6f5;
-    border: 1px solid #a0c0de;
+    border: 1px solid $color-border;
     padding: 4px 14px;
     font-weight: bold;
 

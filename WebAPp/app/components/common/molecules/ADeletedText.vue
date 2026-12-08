@@ -6,12 +6,12 @@
   </div>
 </template>
 
-<style>
+<style scoped lang="scss">
   .deleted {
     text-decoration: line-through;
     background-color: #fee2e2;
     color: #991b1b;
-    border: 1px solid rgba(153, 27, 27, 0.16);
+    border: 1px solid $color-border;
     border-left: 3px solid rgba(153, 27, 27, 0.35);
     border-radius: 4px;
     box-shadow:

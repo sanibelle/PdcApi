@@ -12,7 +12,7 @@
 
 <style lang="scss" scoped>
   .panel {
-    border: 1px solid #bbb;
+    border: 1px solid $color-border;
     overflow: visible;
   }
 

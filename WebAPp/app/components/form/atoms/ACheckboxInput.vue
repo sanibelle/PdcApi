@@ -72,7 +72,7 @@
   .base-input {
     width: 100%;
     padding: 8px 12px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid $color-border;
     border-radius: 4px;
     font-size: 14px;
     transition: border-color 0.2s ease;
