@@ -4,9 +4,11 @@
   const programCode = route.params.programCode as string;
   const competencyCode = route.params.competencyCode as string;
 
-  defineI18nRoute({
-    paths: {
-      fr: `/administration/programme/[programCode]/competence/[competencyCode]`,
+  definePageMeta({
+    i18n: {
+      paths: {
+        fr: '/administration/programme/[programCode]/competence/[competencyCode]',
+      },
     },
   });
 

@@ -1,9 +1,11 @@
 <script setup lang="ts">
   import TheForm from '~/components/modules/administration/programOfStudy/Form.vue';
   const { t } = useI18n();
-  defineI18nRoute({
-    paths: {
-      fr: `/plansCadres`,
+  definePageMeta({
+    i18n: {
+      paths: {
+        fr: '/plansCadres',
+      },
     },
   });
 

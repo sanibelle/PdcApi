@@ -27,7 +27,7 @@
   // TODO afficher un badge en fonction des droits de l'utilisateur (admin, enseignant, étudiant)
 </script>
 <template>
-  <LayoutAtomsNavLink
+  <CommonAtomsANavLink
     v-if="!props.displayOnlyWhenAuthenticated || authStore.isAuthenticated"
     :to="props.to"
   >
@@ -39,7 +39,7 @@
         {{ props.slug }}
       </span>
     </div>
-  </LayoutAtomsNavLink>
+  </CommonAtomsANavLink>
 </template>
 
 <style scoped lang="scss">

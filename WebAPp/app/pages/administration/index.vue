@@ -1,11 +1,13 @@
 <script setup lang="ts">
-  const { t } = useI18n();
-
-  defineI18nRoute({
-    paths: {
-      fr: '/administration',
+  definePageMeta({
+    i18n: {
+      paths: {
+        fr: '/administration',
+      },
     },
   });
+  const { t } = useI18n();
+
   const localePath = useLocalePath();
 </script>
 

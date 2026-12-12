@@ -1,9 +1,11 @@
 <script setup lang="ts">
   const { t } = useI18n();
 
-  defineI18nRoute({
-    paths: {
-      fr: `/administration/utilisateurs`,
+  definePageMeta({
+    i18n: {
+      paths: {
+        fr: '/administration/utilisateurs',
+      },
     },
   });
 

@@ -1,9 +1,11 @@
 <script setup lang="ts">
   import TheForm from '~/components/modules/administration/programOfStudy/Form.vue';
   const { t } = useI18n();
-  defineI18nRoute({
-    paths: {
-      fr: `/administration/programmes`,
+  definePageMeta({
+    i18n: {
+      paths: {
+        fr: '/administration/programmes',
+      },
     },
   });
 
@@ -33,12 +35,15 @@
       },
     });
   };
+
+  const decPrograms = computed(() => programsOfStudy.value.filter((p) => p.programType === ProgramType.DEC));
+  const preuniversitairesPrograms = computed(() => programsOfStudy.value.filter((p) => p.programType === ProgramType.PREU));
 </script>
 
 <template>
-  <h1>
+  <CommonAtomsATitle level="h1">
     {{ t('title') }}
-  </h1>
+  </CommonAtomsATitle>
   <section>
     <div class="flex-center">
       <CommonAtomsAButton
@@ -50,28 +55,28 @@
     </div>
   </section>
   <div v-if="programsOfStudy.length === 0">{{ t('noProgramsYet') }}</div>
-  <table>
-    <thead>
-      <tr>
-        <th>{{ t('code') }}</th>
-        <th>{{ t('name') }}</th>
-        <th>{{ t('action') }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr
-        v-for="program in programsOfStudy"
-        :key="program.code"
-        class="flex-center"
-      >
-        <td>{{ program.code }}</td>
-        <td>{{ program.name }}</td>
-        <td>
-          <NuxtLink :to="localePath({ name: 'administration-programOfStudy-programCode', params: { programCode: program.code } })">CLIKCMEEEEEEEEEE GOOOOOOOOOOOO</NuxtLink>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <template v-else>
+    <CommonTemplateACardList
+      :items="
+        preuniversitairesPrograms.map((program) => ({
+          pathName: 'administration-programOfStudy-programCode',
+          params: { programCode: program.code },
+          slug: program.name,
+        }))
+      "
+      :title="t('preuniversitaires')"
+    />
+    <CommonTemplateACardList
+      :items="
+        decPrograms.map((program) => ({
+          pathName: 'administration-programOfStudy-programCode',
+          params: { programCode: program.code },
+          slug: program.name,
+        }))
+      "
+      :title="t('techniques')"
+    />
+  </template>
 </template>
 
 <i18n lang="json">
@@ -82,7 +87,9 @@
     "createButton": "Créer un programme d'études",
     "code": "Code",
     "name": "Nom",
-    "action": "Actions"
+    "action": "Actions",
+    "preuniversitaires": "Préuniversitaires",
+    "techniques": "Techniques"
   }
 }
 </i18n>
@@ -92,5 +99,10 @@
     display: flex;
     align-items: center;
     margin-bottom: 1rem;
+  }
+  .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
   }
 </style>

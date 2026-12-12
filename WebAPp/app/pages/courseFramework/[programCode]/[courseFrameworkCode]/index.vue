@@ -7,9 +7,11 @@
 
   const courseFrameworkCode = route.params.courseFrameworkCode as string;
 
-  defineI18nRoute({
-    paths: {
-      fr: `/plansCadres/[programCode]/[courseFrameworkCode]`,
+  definePageMeta({
+    i18n: {
+      paths: {
+        fr: '/plansCadres/[programCode]/[courseFrameworkCode]',
+      },
     },
   });
 

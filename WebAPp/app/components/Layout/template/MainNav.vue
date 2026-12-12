@@ -16,11 +16,13 @@
       :to="'administration-programOfStudy'"
       :slug="t('programOfStudy')"
     />
-    <LayoutMoleculesNavBadge
-      to="courseFramework"
-      :slug="t('courseFramework')"
-      :display-only-when-authenticated="true"
-    />
+    <ClientOnly>
+      <LayoutMoleculesNavBadge
+        to="courseFramework"
+        :slug="t('courseFramework')"
+        :display-only-when-authenticated="true"
+      />
+    </ClientOnly>
   </div>
 </template>
 

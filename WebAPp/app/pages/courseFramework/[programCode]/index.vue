@@ -5,9 +5,11 @@
   const route = useRoute();
   const programCode = route.params.programCode as string;
 
-  defineI18nRoute({
-    paths: {
-      fr: `/plansCadres/[programCode]`,
+  definePageMeta({
+    i18n: {
+      paths: {
+        fr: '/plansCadres/[programCode]',
+      },
     },
   });
 
