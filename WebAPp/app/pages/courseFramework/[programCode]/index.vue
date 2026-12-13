@@ -58,9 +58,10 @@
 </script>
 
 <template>
-  <h1>
-    {{ t('title') }}
-  </h1>
+  <CommonAtomsATitle level="h1">
+    {{ programOfStudy?.name }}
+  </CommonAtomsATitle>
+  <h1></h1>
   <section>
     <div class="flex-center">
       <CommonAtomsAButton
@@ -73,30 +74,25 @@
     </div>
   </section>
   <div v-if="courseFrameworks.length === 0">{{ t('noCourseFrameworksYet') }}</div>
-  <table v-else>
-    <thead>
-      <tr>
-        <th>{{ t('code') }}</th>
-        <th>{{ t('name') }}</th>
-        <th>{{ t('action') }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr
-        v-for="courseFramework in courseFrameworks"
-        :key="courseFramework.code"
-        class="flex-center"
-      >
-        <td>{{ courseFramework.code }}</td>
-        <td>{{ courseFramework.name }}</td>
-        <td>
-          <NuxtLink :to="localePath({ name: 'courseFramework-programCode-courseFrameworkCode', params: { programCode: programCode, courseFrameworkCode: courseFramework.code } })">
-            CLIKCMEEEEEEEEEE GOOOOOOOOOOOO
-          </NuxtLink>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <template
+    v-else
+    v-for="semester in 10"
+    :key="semester"
+  >
+    <CommonTemplateACardList
+      v-if="courseFrameworks.some((x) => x.semester == semester)"
+      :items="
+        courseFrameworks
+          .filter((x) => x.semester == semester)
+          .map((course) => ({
+            pathName: 'courseFramework-programCode-courseFrameworkCode',
+            params: { programCode: programCode, courseFrameworkCode: course.code },
+            slug: `${course.code} ${course.name} `,
+          }))
+      "
+      :title="`${t('semester')} ${semester}`"
+    />
+  </template>
 </template>
 
 <i18n lang="json">
@@ -110,7 +106,9 @@
     "code": "Code",
     "name": "Nom",
     "noCourseFrameworksYet": "Aucun plan de cours pour l'instant.",
-    "action": "Actions"
+    "action": "Actions",
+    "courseFrameworks": "Plans câdres",
+    "semester": "Session"
   }
 }
 </i18n>
