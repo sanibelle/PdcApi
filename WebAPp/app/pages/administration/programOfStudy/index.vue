@@ -9,8 +9,6 @@
     },
   });
 
-  const localePath = useLocalePath();
-
   const { fetchPrograms } = useProgramOfStudyClient();
   const programsOfStudy = ref<ProgramOfStudy[]>([]);
 

@@ -8,18 +8,24 @@
 <template>
   <div class="wrapper">
     <LayoutMoleculesNavBadge
-      to="administration"
-      :slug="t('administration')"
+      :to="'ministerialCompetency'"
+      :slug="t('ministerialCompetencies')"
     />
     <!-- TODO creer une page qui affiche les devis ministeriels et c'est tout -->
-    <LayoutMoleculesNavBadge
-      :to="'administration-programOfStudy'"
-      :slug="t('programOfStudy')"
-    />
     <ClientOnly>
+      <LayoutMoleculesNavBadge
+        :to="'administration-programOfStudy'"
+        :slug="t('programOfStudy')"
+        :display-only-when-authenticated="true"
+      />
       <LayoutMoleculesNavBadge
         to="courseFramework"
         :slug="t('courseFramework')"
+        :display-only-when-authenticated="true"
+      />
+      <LayoutMoleculesNavBadge
+        to="administration"
+        :slug="t('administration')"
         :display-only-when-authenticated="true"
       />
     </ClientOnly>
@@ -41,7 +47,8 @@
   "fr": {
     "administration": "Administration",
     "courseFramework": "Plans cadres",
-    "programOfStudy": "Programmes d'études"
+    "programOfStudy": "Programmes d'études",
+    "ministerialCompetencies": "Compétences ministérielles"
   }
 }
 </i18n>

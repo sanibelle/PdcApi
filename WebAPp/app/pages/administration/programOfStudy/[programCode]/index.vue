@@ -1,7 +1,5 @@
 <script setup lang="ts">
-  import MinimalForm from '~/components/modules/administration/competency/MinimalForm.vue';
   const { t } = useI18n();
-  const localePath = useLocalePath();
   const route = useRoute();
   const programCode = route.params.programCode as string;
 
@@ -36,25 +34,11 @@
   };
 
   const modal = useModal();
-
-  const handleCreateCompetencyClick = () => {
-    modal.open({
-      title: t('title'),
-      hideFooter: true,
-      component: MinimalForm,
-      componentProps: {
-        programCode,
-        onSubmitted: handleSubmitted,
-      },
-    });
-  };
 </script>
 
 <template>
-  <h1>
-    {{ t('title') }}
-  </h1>
-  <section>
+  <CommonAtomsATitle level="h1">TODO page de gestion du programme</CommonAtomsATitle>
+  <!-- <section>
     <div class="flex-center">
       <CommonAtomsAButton
         data-testid="create-competency-btn"
@@ -76,14 +60,14 @@
       "
       :title="`${programOfStudy?.code} ${programOfStudy?.name}`"
     />
-  </template>
+  </template> -->
 </template>
 
 <i18n lang="json">
 {
   "fr": {
-    "title": "Gestion des compétences ministérielles",
-    "createButton": "Ajouter une compétence",
+    "title": "Compétences ministérielles",
+    "createButton": "Ajouter une compétence ministérielle",
     "backToList": "Retour à la liste",
     "loading": "Chargement...",
     "code": "Code",

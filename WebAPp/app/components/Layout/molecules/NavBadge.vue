@@ -35,9 +35,12 @@
       class="badge"
       :class="{ 'router-link-active': routerLinkActive, 'router-link-exact-active': routerLinkExactActive }"
     >
-      <span class="link">
+      <CommonAtomsAText
+        class="link"
+        weight="bold"
+      >
         {{ props.slug }}
-      </span>
+      </CommonAtomsAText>
     </div>
   </CommonAtomsANavLink>
 </template>
