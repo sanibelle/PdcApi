@@ -21,8 +21,8 @@
     <CommonAtomsATitle level="h4">{{ title }}</CommonAtomsATitle>
     <div class="list">
       <CommonOrganismsACardLink
-        v-for="item in items"
-        :key="item.slug"
+        v-for="(item, index) in items"
+        :key="index"
         :to="localePath({ name: item.pathName, params: item.params })"
         :slug="item.slug"
       />

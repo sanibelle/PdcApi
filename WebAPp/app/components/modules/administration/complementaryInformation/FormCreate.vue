@@ -55,6 +55,18 @@
   </form>
 </template>
 
+<i18n lang="json">
+{
+  "fr": {
+    "addComment": "Ajouter un commentaire",
+    "submit": "Soumettre",
+    "cancel": "Annuler",
+    "errorAddingCommentMissingChangeableId": "Impossible d'ajouter le commentaire : identifiant manquant.",
+    "errorWhenAddingComplementaryInformation": "Une erreur est survenue lors de l'ajout du commentaire."
+  }
+}
+</i18n>
+
 <style lang="scss" scoped>
   .add-comment-form {
     background: #fff;

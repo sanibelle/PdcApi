@@ -36,6 +36,7 @@
 
   const decPrograms = computed(() => programsOfStudy.value.filter((p) => p.programType === ProgramType.DEC));
   const preuniversitairesPrograms = computed(() => programsOfStudy.value.filter((p) => p.programType === ProgramType.PREU));
+  const aecPrograms = computed(() => programsOfStudy.value.filter((p) => p.programType === ProgramType.AEC));
 </script>
 
 <template>
@@ -74,6 +75,16 @@
       "
       :title="t('techniques')"
     />
+    <CommonTemplateACardList
+      :items="
+        aecPrograms.map((program) => ({
+          pathName: 'administration-programOfStudy-programCode',
+          params: { programCode: program.code },
+          slug: program.name,
+        }))
+      "
+      :title="t('aec')"
+    />
   </template>
 </template>
 
@@ -87,7 +98,8 @@
     "name": "Nom",
     "action": "Actions",
     "preuniversitaires": "Préuniversitaires",
-    "techniques": "Techniques"
+    "techniques": "Techniques",
+    "aec": "AEC"
   }
 }
 </i18n>

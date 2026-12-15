@@ -29,11 +29,10 @@
   });
 
   const validationRules = computed(() => {
-    const rules = [];
-    if (props.required) {
-      rules.push('required');
-    }
-    return rules.join('|');
+    const rules: Record<string, boolean | number | string[]> = {};
+
+    if (props.required) rules.required = true;
+    return rules;
   });
 
   const numeratorOptions = [1, 2];

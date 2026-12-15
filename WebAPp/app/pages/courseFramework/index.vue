@@ -27,7 +27,7 @@
       :items="
         programsOfStudy.map((program) => ({
           pathName: 'courseFramework-programCode',
-          params: { programCode: program.code, competencyCode: program.code },
+          params: { programCode: program.code },
           slug: `${program.code} ${program.name} `,
         }))
       "

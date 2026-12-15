@@ -13,7 +13,7 @@ const createAndTestCourseFramework = async (adminPage: Page, code: string) => {
   await adminPage.goto("/plansCadres");
   await adminPage.waitForLoadState("networkidle");
 
-  await adminPage.locator("tr td a").first().click();
+  await adminPage.getByRole("link", { name: "420.XX Test Program of Study", exact: true }).click();
   await adminPage.getByTestId("create-course-framework-btn").first().click();
 
   // expect the modal to be visible
@@ -47,5 +47,5 @@ const createAndTestCourseFramework = async (adminPage: Page, code: string) => {
 
   await expect(response.status()).toBe(201);
   await expect(adminPage.locator(".modal-overlay")).toBeHidden();
-  await expect(adminPage.getByRole('cell', { name: code })).toBeVisible();
+  await expect(adminPage.getByRole('link', { name: `${code} Plan cadre test` })).toBeVisible();
 }

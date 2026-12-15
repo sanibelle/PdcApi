@@ -7,7 +7,7 @@
   definePageMeta({
     i18n: {
       paths: {
-        fr: '/competence-ministerielle/programme/[programCode]/competence/[competencyCode]',
+        fr: '/competence-ministerielle/programme/[programCode]/[competencyCode]',
       },
     },
   });
