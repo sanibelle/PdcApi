@@ -1,20 +1,23 @@
 <script setup lang="ts">
-  const { t } = useI18n();
-
-  defineI18nRoute({
-    paths: {
-      fr: '/administration',
+  definePageMeta({
+    i18n: {
+      paths: {
+        fr: '/administration',
+      },
     },
   });
-  const localePath = useLocalePath();
+  const { t } = useI18n();
 </script>
 
 <template>
   <div>
-    <h1>{{ t('title') }}</h1>
-    <div>
-      <NuxtLink :to="localePath('administration-user')">{{ t('user') }}</NuxtLink>
-    </div>
+    <CommonAtomsATitle>
+      {{ t('title') }}
+    </CommonAtomsATitle>
+    <CommonOrganismsACardLink
+      to="administration-user"
+      :slug="t('user')"
+    ></CommonOrganismsACardLink>
   </div>
 </template>
 

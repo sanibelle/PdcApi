@@ -55,10 +55,22 @@
   </form>
 </template>
 
+<i18n lang="json">
+{
+  "fr": {
+    "addComment": "Ajouter un commentaire",
+    "submit": "Soumettre",
+    "cancel": "Annuler",
+    "errorAddingCommentMissingChangeableId": "Impossible d'ajouter le commentaire : identifiant manquant.",
+    "errorWhenAddingComplementaryInformation": "Une erreur est survenue lors de l'ajout du commentaire."
+  }
+}
+</i18n>
+
 <style lang="scss" scoped>
   .add-comment-form {
     background: #fff;
-    border: 1px solid #d0d0d0;
+    border: 1px solid $color-border;
     border-left: 3px solid #f5c242;
     border-radius: 4px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -72,7 +84,7 @@
     textarea {
       width: 100%;
       min-height: 60px;
-      border: 1px solid #ddd;
+      border: 1px solid $color-border;
       border-radius: 4px;
       padding: 8px;
       font-family: inherit;
@@ -99,7 +111,7 @@
     .btn-cancel {
       padding: 4px 12px;
       font-size: 11.5px;
-      border: 1px solid #ccc;
+      border: 1px solid $color-border;
       border-radius: 4px;
       background: #fff;
       color: #666;

@@ -1,13 +1,13 @@
 <script setup lang="ts">
-  import MinimalForm from '~/components/modules/administration/competency/MinimalForm.vue';
   const { t } = useI18n();
-  const localePath = useLocalePath();
   const route = useRoute();
   const programCode = route.params.programCode as string;
 
-  defineI18nRoute({
-    paths: {
-      fr: `/administration/programme/[programCode]`,
+  definePageMeta({
+    i18n: {
+      paths: {
+        fr: '/administration/programme/[programCode]',
+      },
     },
   });
 
@@ -19,7 +19,8 @@
   onMounted(async () => {
     try {
       programOfStudy.value = await fetchProgramByCode(programCode);
-      competencies.value = await fetchCompetencies(programCode);
+      const unsortedCompetencies = await fetchCompetencies(programCode);
+      competencies.value = unsortedCompetencies.sort((a, b) => a.code.localeCompare(b.code));
     } catch (e) {
       console.error(e);
       // TODO manage error (e.g., show a notification or redirect)
@@ -33,25 +34,11 @@
   };
 
   const modal = useModal();
-
-  const handleCreateCompetencyClick = () => {
-    modal.open({
-      title: t('title'),
-      hideFooter: true,
-      component: MinimalForm,
-      componentProps: {
-        programCode,
-        onSubmitted: handleSubmitted,
-      },
-    });
-  };
 </script>
 
 <template>
-  <h1>
-    {{ t('title') }}
-  </h1>
-  <section>
+  <CommonAtomsATitle level="h1">TODO page de gestion du programme</CommonAtomsATitle>
+  <!-- <section>
     <div class="flex-center">
       <CommonAtomsAButton
         data-testid="create-competency-btn"
@@ -62,37 +49,25 @@
     </div>
   </section>
   <div v-if="competencies.length === 0">{{ t('noCompetenciesYet') }}</div>
-  <table v-else>
-    <thead>
-      <tr>
-        <th>{{ t('code') }}</th>
-        <th>{{ t('statementOfCompetency') }}</th>
-        <th>{{ t('action') }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr
-        v-for="competency in competencies"
-        :key="competency.code"
-        class="flex-center"
-      >
-        <td>{{ competency.code }}</td>
-        <td>{{ competency.statementOfCompetency }}</td>
-        <td>
-          <NuxtLink :to="localePath({ name: 'administration-programOfStudy-programCode-competency-competencyCode', params: { programCode: programCode, competencyCode: competency.code } })">
-            CLIKCMEEEEEEEEEE GOOOOOOOOOOOO
-          </NuxtLink>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <template v-else>
+    <CommonTemplateACardList
+      :items="
+        competencies.map((competency) => ({
+          pathName: 'administration-programOfStudy-programCode-competency-competencyCode',
+          params: { programCode: programCode, competencyCode: competency.code },
+          slug: `${competency.code} ${competency.statementOfCompetency} `,
+        }))
+      "
+      :title="`${programOfStudy?.code} ${programOfStudy?.name}`"
+    />
+  </template> -->
 </template>
 
 <i18n lang="json">
 {
   "fr": {
-    "title": "Gestion des compétences ministérielles",
-    "createButton": "Ajouter une compétence",
+    "title": "Compétences ministérielles",
+    "createButton": "Ajouter une compétence ministérielle",
     "backToList": "Retour à la liste",
     "loading": "Chargement...",
     "code": "Code",

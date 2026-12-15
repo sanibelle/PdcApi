@@ -1,15 +1,15 @@
 <script setup lang="ts">
-  import MinimalForm from '~/components/modules/courseFramework/MinimalForm.vue';
   const { t } = useI18n();
-  const localePath = useLocalePath();
   const route = useRoute();
   const programCode = route.params.programCode as string;
 
   const courseFrameworkCode = route.params.courseFrameworkCode as string;
 
-  defineI18nRoute({
-    paths: {
-      fr: `/plansCadres/[programCode]/[courseFrameworkCode]`,
+  definePageMeta({
+    i18n: {
+      paths: {
+        fr: '/plansCadres/[programCode]/[courseFrameworkCode]',
+      },
     },
   });
 

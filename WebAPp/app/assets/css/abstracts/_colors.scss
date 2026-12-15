@@ -1,0 +1,64 @@
+// ─── 1. Palette brute ───
+
+$white: #ffffff;
+$gray-600: #575757;
+$black: #000000;
+
+$olive-400: #cbc55f;
+$olive-500: #bbb37c;
+$olive-800: #615d0f;
+
+$cream-50: #f8f7f0;
+
+$teal-400: #5fbcbc;
+$yellow-100: #f5f2b7;
+
+$olive-600: #9f9869;
+$teal-500: #51a0a0;
+
+$stone-100: #e8e7e0; // gris chaud, assorti à ta crème
+$stone-300: #c9c8bf;
+$stone-500: #9a9990;
+
+// Marque
+$color-brand-primary: $olive-500; // logo, boutons, sous-menu
+$color-brand-accent: $olive-400; // liens de navigation, salutation
+
+// Fonds
+$color-bg-page: $cream-50; // fond général
+$color-bg-surface: $white; // navbar, cartes de section
+$color-bg-tile: $cream-50; // tuiles des programmes
+$color-bg-active: $black; // onglet actif du menu latéral
+
+// Texte
+$color-text-primary: $black; // titres, tuiles
+$color-text-inverse: $white; // texte sur olive ou noir
+$color-text-link: $olive-400; // liens de la navbar
+
+// Bordures et icônes
+$color-border: $gray-600;
+
+// Boutons d'action
+$color-action-primary-bg-hover: $olive-400; // au survol
+$color-action-primary-bg: $olive-500;
+$color-action-primary-border: $gray-600;
+$color-action-primary-text: $black;
+
+// Boutons d'action désactivés
+$color-action-disabled-bg: $stone-100;
+$color-action-disabled-text: $stone-500;
+$color-action-disabled-border: $stone-300;
+
+// Bouton secondaire (turquoise) : « Créer une évaluation »
+$color-action-secondary-bg: $teal-400;
+$color-action-secondary-text: $black;
+$color-action-secondary-bg: $teal-400;
+$color-action-secondary-bg-hover: $teal-500;
+$color-action-secondary-text: $black;
+
+// Désactivé (les deux variantes)
+
+// Bouton flèche (commun aux deux)
+$color-action-arrow-bg: $white;
+$color-action-arrow-border: $olive-800;
+$color-action-arrow-icon: $olive-800;

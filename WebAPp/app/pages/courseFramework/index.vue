@@ -1,13 +1,13 @@
 <script setup lang="ts">
   import TheForm from '~/components/modules/administration/programOfStudy/Form.vue';
   const { t } = useI18n();
-  defineI18nRoute({
-    paths: {
-      fr: `/plansCadres`,
+  definePageMeta({
+    i18n: {
+      paths: {
+        fr: '/plansCadres',
+      },
     },
   });
-
-  const localePath = useLocalePath();
 
   const { fetchPrograms } = useProgramOfStudyClient();
   const programsOfStudy = ref<ProgramOfStudy[]>([]);
@@ -18,33 +18,22 @@
 </script>
 
 <template>
-  <h1>
+  <CommonAtomsATitle level="h1">
     {{ t('title') }}
-  </h1>
-  <section></section>
+  </CommonAtomsATitle>
   <div v-if="programsOfStudy.length === 0">{{ t('noProgramsYet') }}</div>
-  <table>
-    <thead>
-      <tr>
-        <th>{{ t('code') }}</th>
-        <th>{{ t('name') }}</th>
-        <th>{{ t('action') }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr
-        v-for="program in programsOfStudy"
-        :key="program.code"
-        class="flex-center"
-      >
-        <td>{{ program.code }}</td>
-        <td>{{ program.name }}</td>
-        <td>
-          <NuxtLink :to="localePath({ name: 'courseFramework-programCode', params: { programCode: program.code } })">CLIKCMEEEEEEEEEE GOOOOOOOOOOOO</NuxtLink>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <template v-else>
+    <CommonTemplateACardList
+      :items="
+        programsOfStudy.map((program) => ({
+          pathName: 'courseFramework-programCode',
+          params: { programCode: program.code },
+          slug: `${program.code} ${program.name} `,
+        }))
+      "
+      :title="`${t('programOfStudy')}`"
+    />
+  </template>
 </template>
 
 <i18n lang="json">
@@ -54,7 +43,8 @@
     "noProgramsYet": "Aucun plan cadre disponible pour le moment. La création d'un plan cadre est réservée aux administrateurs.",
     "code": "Code",
     "name": "Nom",
-    "action": "Actions"
+    "action": "Actions",
+    "programOfStudy": "Programmes d'études"
   }
 }
 </i18n>

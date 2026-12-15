@@ -6,11 +6,11 @@
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
   .created {
     background-color: #dcfce7;
     color: #166534;
-    border: 1px solid rgba(22, 101, 52, 0.16);
+    border: 1px solid $color-border;
     border-left: 3px solid rgba(22, 101, 52, 0.35);
     border-radius: 4px;
     box-shadow:

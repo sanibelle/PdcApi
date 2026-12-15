@@ -50,9 +50,9 @@
   }
 
   :deep(button) {
-    background-color: hsl(128, 56%, 29%);
+    background-color: $color-action-secondary-bg;
     &:hover {
-      background-color: hsl(128, 56%, 39%);
+      background-color: $color-action-secondary-bg-hover;
     }
     min-width: 7rem;
   }

@@ -19,11 +19,16 @@ export default defineNuxtConfig({
   },
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
-  css: ['~/assets/css/main.css'],
+  css: ['~/assets/css/main.scss'],
   postcss: {
     plugins: {
       tailwindcss: {},
       autoprefixer: {},
+    },
+  },
+  fonts: {
+    defaults: {
+      weights: [400, 700],
     },
   },
   alias: {
@@ -53,7 +58,16 @@ export default defineNuxtConfig({
       register: { fr: '/inscription' },
     },
   },
-  modules: ['@nuxtjs/i18n', '@pinia/nuxt', 'pinia-plugin-persistedstate/nuxt', 'nuxt-security', '@vee-validate/nuxt', '@nuxt/eslint'],
+  vite: {
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData: '@use "~/assets/css/abstracts/_index" as *;',
+        },
+      },
+    },
+  },
+  modules: ['@nuxtjs/i18n', '@pinia/nuxt', 'pinia-plugin-persistedstate/nuxt', 'nuxt-security', '@vee-validate/nuxt', '@nuxt/eslint', '@nuxt/fonts'],
   runtimeConfig: {
     public: {
       apiBaseUrl: '',

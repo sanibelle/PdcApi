@@ -1,0 +1,139 @@
+<script setup lang="ts">
+  import MinimalForm from '~/components/modules/administration/competency/MinimalForm.vue';
+  const { t } = useI18n();
+  const route = useRoute();
+  const programCode = route.params.programCode as string;
+
+  definePageMeta({
+    i18n: {
+      paths: {
+        fr: '/competence-ministerielle/programme/[programCode]',
+      },
+    },
+  });
+
+  const { fetchProgramByCode } = useProgramOfStudyClient();
+  const { fetchCompetencies } = useCompetencyClient();
+  const programOfStudy = ref<ProgramOfStudy>();
+  const competencies = ref<Competency[]>([]);
+
+  onMounted(async () => {
+    try {
+      programOfStudy.value = await fetchProgramByCode(programCode);
+      const unsortedCompetencies = await fetchCompetencies(programCode);
+      competencies.value = unsortedCompetencies.sort((a, b) => a.code.localeCompare(b.code));
+    } catch (e) {
+      console.error(e);
+      // TODO manage error (e.g., show a notification or redirect)
+      alert('ERREUR');
+    }
+  });
+
+  const handleSubmitted = async (competency: Competency) => {
+    competencies.value.unshift(competency);
+    modal.close();
+  };
+
+  const modal = useModal();
+
+  const handleCreateCompetencyClick = () => {
+    modal.open({
+      title: t('title'),
+      hideFooter: true,
+      component: MinimalForm,
+      componentProps: {
+        programCode,
+        onSubmitted: handleSubmitted,
+      },
+    });
+  };
+</script>
+
+<template>
+  <CommonAtomsATitle level="h1">
+    {{ t('title') }}
+  </CommonAtomsATitle>
+  <section>
+    <div class="flex-center">
+      <CommonAtomsAButton
+        data-testid="create-competency-btn"
+        @click="handleCreateCompetencyClick"
+      >
+        {{ t('createButton') }}
+      </CommonAtomsAButton>
+    </div>
+  </section>
+  <div v-if="competencies.length === 0">{{ t('noCompetenciesYet') }}</div>
+  <template v-else>
+    <CommonTemplateACardList
+      :items="
+        competencies.map((competency) => ({
+          pathName: 'ministerialCompetency-programCode-competencyCode',
+          params: { programCode: programCode, competencyCode: competency.code },
+          slug: `${competency.code} ${competency.statementOfCompetency} `,
+        }))
+      "
+      :title="`${programOfStudy?.code} ${programOfStudy?.name}`"
+    />
+  </template>
+</template>
+
+<i18n lang="json">
+{
+  "fr": {
+    "title": "Compétences ministérielles",
+    "createButton": "Ajouter une compétence ministérielle",
+    "backToList": "Retour à la liste",
+    "loading": "Chargement...",
+    "code": "Code",
+    "statementOfCompetency": "Énoncé de compétence",
+    "monthsDuration": "Durée en mois",
+    "publishedOn": "Publié le",
+    "programType.DEC": "Technique",
+    "programType.AEC": "Attestation d'études collégiales",
+    "programType.PREU": "Préuniversitaire",
+    "noCompetenciesYet": "Aucune compétence ajoutée pour ce programme.",
+    "action": "Actions"
+  }
+}
+</i18n>
+
+<style scoped>
+  .back-link {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+  }
+
+  .loading,
+  .error {
+    padding: 1rem;
+    text-align: center;
+    font-size: 1.1rem;
+  }
+
+  .error {
+    color: #ef4444;
+  }
+
+  .program-details {
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+  }
+
+  .detail-item {
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .detail-item strong {
+    color: #374151;
+    margin-right: 0.5rem;
+  }
+</style>
