@@ -60,7 +60,7 @@
     <template #right>
       <div class="flex-row">
         <CommonAtomsAText>{{ t('weighting') }} :</CommonAtomsAText>
-        <CommonOrganismsAWeighting
+        <CommonOrganismsATrackedWeighting
           :is-draft="courseFramework.isDraft"
           :change-details="courseFramework.changeDetails"
           :weighting="courseFramework.weighting"
@@ -68,7 +68,7 @@
       </div>
       <div class="flex-row">
         <CommonAtomsAText>{{ t('units') }} :</CommonAtomsAText>
-        <CommonOrganismsAUnit :weighting="courseFramework.weighting" />
+        <CommonOrganismsATrackedUnit :weighting="courseFramework.weighting" />
       </div>
       <div class="flex-row">
         <CommonAtomsAText>{{ t('semester') }} :</CommonAtomsAText>

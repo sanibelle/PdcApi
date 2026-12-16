@@ -12,15 +12,12 @@
   });
 
   const { fetchProgramByCode } = useProgramOfStudyClient();
-  const { fetchCompetencies } = useCompetencyClient();
   const programOfStudy = ref<ProgramOfStudy>();
   const competencies = ref<Competency[]>([]);
 
   onMounted(async () => {
     try {
       programOfStudy.value = await fetchProgramByCode(programCode);
-      const unsortedCompetencies = await fetchCompetencies(programCode);
-      competencies.value = unsortedCompetencies.sort((a, b) => a.code.localeCompare(b.code));
     } catch (e) {
       console.error(e);
       // TODO manage error (e.g., show a notification or redirect)
@@ -28,97 +25,73 @@
     }
   });
 
-  const handleSubmitted = async (competency: Competency) => {
-    competencies.value.unshift(competency);
-    modal.close();
-  };
-
   const modal = useModal();
 </script>
 
 <template>
-  <CommonAtomsATitle level="h1">TODO page de gestion du programme</CommonAtomsATitle>
-  <!-- <section>
-    <div class="flex-center">
-      <CommonAtomsAButton
-        data-testid="create-competency-btn"
-        @click="handleCreateCompetencyClick"
-      >
-        {{ t('createButton') }}
-      </CommonAtomsAButton>
-    </div>
-  </section>
-  <div v-if="competencies.length === 0">{{ t('noCompetenciesYet') }}</div>
-  <template v-else>
-    <CommonTemplateACardList
-      :items="
-        competencies.map((competency) => ({
-          pathName: 'administration-programOfStudy-programCode-competency-competencyCode',
-          params: { programCode: programCode, competencyCode: competency.code },
-          slug: `${competency.code} ${competency.statementOfCompetency} `,
-        }))
-      "
-      :title="`${programOfStudy?.code} ${programOfStudy?.name}`"
+  <div v-if="programOfStudy">
+    <CommonAtomsATitle level="h1">{{ programOfStudy.code }} - {{ programOfStudy.name }}</CommonAtomsATitle>
+    <CommonAtomsAText>{{ t('programType') }} : {{ t('programType.' + ProgramType[programOfStudy.programType]) }}</CommonAtomsAText>
+    <CommonAtomsAText>{{ t('monthsDuration') }} : {{ programOfStudy.monthsDuration }}</CommonAtomsAText>
+    <CommonAtomsAText>{{ t('totalDurationHours') }} : {{ programOfStudy.totalDurationHours }}</CommonAtomsAText>
+    <CommonAtomsAText>{{ t('specificDurationHours') }} : {{ programOfStudy.specificDurationHours }}</CommonAtomsAText>
+    <CommonAtomsAText>{{ t('publishedOn') }} :</CommonAtomsAText>
+    <CommonMoleculesADate
+      :date="programOfStudy.publishedOn"
+      :displayYearMonthDay="true"
     />
-  </template> -->
+    <ModulesAdministrationProgramOfStudyAUnit
+      :title="t('specificUnits')"
+      :units="programOfStudy.specificUnits"
+    />
+    <ModulesAdministrationProgramOfStudyAUnit
+      :title="t('optionalUnits')"
+      :units="programOfStudy.optionalUnits"
+    />
+    <ModulesAdministrationProgramOfStudyAUnit
+      :title="t('generalUnits')"
+      :units="programOfStudy.generalUnits"
+    />
+    <ModulesAdministrationProgramOfStudyAUnit
+      :title="t('complementaryUnits')"
+      :units="programOfStudy.complementaryUnits"
+    />
+  </div>
 </template>
 
 <i18n lang="json">
 {
   "fr": {
-    "title": "Compétences ministérielles",
-    "createButton": "Ajouter une compétence ministérielle",
-    "backToList": "Retour à la liste",
-    "loading": "Chargement...",
-    "code": "Code",
-    "statementOfCompetency": "Énoncé de compétence",
+    "title": "Programme d'étude",
+    "programName": "Titre du programme",
+    "programCode": "Code du programme",
+    "programType": "Type de programme",
+    "programTypePlaceholder": "Sélectionner un type de programme",
+    "programNamePlaceholder": "Ex : Sciences humaines",
     "monthsDuration": "Durée en mois",
+    "totalDurationHours": "Durée totale en heures",
+    "specificDurationHours": "Durée spécifique en heures",
+    "specificDurationHoursHint": "Nombre d'heures spécifiques au programme",
+    "totalDurationHoursHint": "Nombre d'heures spécifiques au programme et à la formation générale",
     "publishedOn": "Publié le",
+    "publishedOnHint": "Date de publication du programme",
+    "specificUnits": "Unités obligatoires spécifiques au programme",
+    "optionalUnits": "Unités optionnelles spécifiques au programme",
+    "generalUnits": "Unités des cours généraux (ex: philosophie, français)",
+    "complementaryUnits": "Unités des complémentaires",
+    "specificUnitsHint": "Indiquer le nombre d'unités maximales",
+    "optionalUnitsHint": "Indiquer le nombre d'unités maximales",
+    "codeExistingErrorMessage": "Le code de programme existe déjà.",
     "programType.DEC": "Technique",
     "programType.AEC": "Attestation d'études collégiales",
-    "programType.PREU": "Préuniversitaire",
-    "noCompetenciesYet": "Aucune compétence ajoutée pour ce programme.",
-    "action": "Actions"
+    "programType.PREU": "Préuniversitaire"
   }
 }
 </i18n>
 
 <style scoped>
-  .back-link {
-    color: #3b82f6;
-    text-decoration: none;
-    font-weight: 500;
-  }
-
-  .back-link:hover {
-    text-decoration: underline;
-  }
-
-  .loading,
-  .error {
-    padding: 1rem;
-    text-align: center;
-    font-size: 1.1rem;
-  }
-
-  .error {
-    color: #ef4444;
-  }
-
-  .program-details {
-    background: #f8fafc;
-    padding: 1.5rem;
-    border-radius: 8px;
-    margin-top: 1rem;
-  }
-
-  .detail-item {
-    margin-bottom: 0.75rem;
-    font-size: 1rem;
-  }
-
-  .detail-item strong {
-    color: #374151;
-    margin-right: 0.5rem;
+  .flex-row {
+    display: flex;
+    flex-direction: row;
   }
 </style>
