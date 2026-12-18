@@ -34,11 +34,13 @@
 
   const emit = defineEmits(['update:errorMessage']);
 
-  // Use VeeValidate's useField to handle validation
-  const { value, handleChange, setValue, errorMessage } = useField(props.name, props.rules);
-
   const model = defineModel<Date | undefined>({
     required: true,
+  });
+
+  // Use VeeValidate's useField to handle validation
+  const { value, handleChange, setValue, errorMessage } = useField(props.name, props.rules, {
+    initialValue: model.value,
   });
 
   watch(

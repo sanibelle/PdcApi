@@ -1,4 +1,6 @@
 <script setup lang="ts">
+  import TheForm from '~/components/modules/administration/programOfStudy/EditForm.vue';
+
   const { t } = useI18n();
   const route = useRoute();
   const programCode = route.params.programCode as string;
@@ -13,7 +15,6 @@
 
   const { fetchProgramByCode } = useProgramOfStudyClient();
   const programOfStudy = ref<ProgramOfStudy>();
-  const competencies = ref<Competency[]>([]);
 
   onMounted(async () => {
     try {
@@ -25,11 +26,34 @@
     }
   });
 
+  const handleSubmitted = (updatedProgramOfStudy: ProgramOfStudy) => {
+    programOfStudy.value = updatedProgramOfStudy;
+    modal.close();
+  };
+
+  const handleUpdateProgramClick = () => {
+    modal.open({
+      title: t('updateButton'),
+      hideFooter: true,
+      component: TheForm,
+      componentProps: {
+        programOfStudy: programOfStudy.value,
+        onSubmitted: handleSubmitted,
+      },
+    });
+  };
+
   const modal = useModal();
 </script>
 
 <template>
   <div v-if="programOfStudy">
+    <CommonAtomsAButton
+      data-testid="create-competency-btn"
+      @click="handleUpdateProgramClick"
+    >
+      {{ t('updateButton') }}
+    </CommonAtomsAButton>
     <CommonAtomsATitle level="h1">{{ programOfStudy.code }} - {{ programOfStudy.name }}</CommonAtomsATitle>
     <CommonAtomsAText>{{ t('programType') }} : {{ t('programType.' + ProgramType[programOfStudy.programType]) }}</CommonAtomsAText>
     <CommonAtomsAText>{{ t('monthsDuration') }} : {{ programOfStudy.monthsDuration }}</CommonAtomsAText>
@@ -84,7 +108,8 @@
     "codeExistingErrorMessage": "Le code de programme existe déjà.",
     "programType.DEC": "Technique",
     "programType.AEC": "Attestation d'études collégiales",
-    "programType.PREU": "Préuniversitaire"
+    "programType.PREU": "Préuniversitaire",
+    "updateButton": "Mettre à jour le programme"
   }
 }
 </i18n>

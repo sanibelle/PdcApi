@@ -7,6 +7,9 @@ export const useProgramOfStudyClient = () => {
     if (programs == null) {
       throw new Error('Failed to create program - server returned null response');
     }
+    programs.forEach((program) => {
+      program.publishedOn = new Date(program.publishedOn);
+    });
     return programs;
   };
 
@@ -16,6 +19,7 @@ export const useProgramOfStudyClient = () => {
     if (program == null) {
       throw new Error(`Program with code ${code} not found`);
     }
+    program.publishedOn = new Date(program.publishedOn);
     return program;
   };
 
@@ -31,8 +35,25 @@ export const useProgramOfStudyClient = () => {
     if (createdProgram == null) {
       throw new Error('Programs not found or not authenticated');
     }
+    createdProgram.publishedOn = new Date(createdProgram.publishedOn);
     return createdProgram;
   };
 
-  return { fetchPrograms, fetchProgramByCode, createProgram };
+  const updateProgram = async (program: ProgramOfStudy): Promise<ProgramOfStudy> => {
+    const api = useApi();
+    const preparedProgram: ProgramOfStudy = {
+      ...program,
+      programType: +program.programType,
+      publishedOn: toDateOnly(program.publishedOn) as any,
+    };
+    const updatedProgram = await api.Put<ProgramOfStudy>(`/ProgramOfStudy/${encodeURIComponent(program.code)}`, preparedProgram);
+
+    if (updatedProgram == null) {
+      throw new Error('Failed to update program - server returned null response');
+    }
+    updatedProgram.publishedOn = new Date(updatedProgram.publishedOn);
+    return updatedProgram;
+  };
+
+  return { fetchPrograms, fetchProgramByCode, createProgram, updateProgram };
 };
