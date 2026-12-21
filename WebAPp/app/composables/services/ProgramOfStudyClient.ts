@@ -1,7 +1,6 @@
 import { useApi } from './ApiClient';
 
 export const useProgramOfStudyClient = () => {
-  const {} = utils;
   const fetchPrograms = async (): Promise<ProgramOfStudy[]> => {
     const api = useApi();
     const programs = await api.Get<ProgramOfStudy[]>('/ProgramOfStudy');
@@ -9,7 +8,7 @@ export const useProgramOfStudyClient = () => {
       throw new Error('Failed to create program - server returned null response');
     }
     programs.forEach((program) => {
-      program.publishedOn = new Date(program.publishedOn);
+      program.publishedOn = parseDateOnlyAsLocal(program.publishedOn);
     });
     return programs;
   };
@@ -21,7 +20,6 @@ export const useProgramOfStudyClient = () => {
       throw new Error(`Program with code ${code} not found`);
     }
     program.publishedOn = parseDateOnlyAsLocal(program.publishedOn);
-    program.publishedOn = new Date(program.publishedOn);
     return program;
   };
 
@@ -37,7 +35,7 @@ export const useProgramOfStudyClient = () => {
     if (createdProgram == null) {
       throw new Error('Programs not found or not authenticated');
     }
-    createdProgram.publishedOn = new Date(createdProgram.publishedOn);
+    createdProgram.publishedOn = parseDateOnlyAsLocal(createdProgram.publishedOn);
     return createdProgram;
   };
 
@@ -53,7 +51,7 @@ export const useProgramOfStudyClient = () => {
     if (updatedProgram == null) {
       throw new Error('Failed to update program - server returned null response');
     }
-    updatedProgram.publishedOn = new Date(updatedProgram.publishedOn);
+    updatedProgram.publishedOn = parseDateOnlyAsLocal(updatedProgram.publishedOn);
     return updatedProgram;
   };
 

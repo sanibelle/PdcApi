@@ -46,7 +46,7 @@
   <section>
     <div class="flex-center">
       <CommonAtomsAButton
-        id="create-program-btn"
+        data-testid="create-program-btn"
         @click="handleCreateNewProgramOfStudyClick"
       >
         {{ t('createButton') }}

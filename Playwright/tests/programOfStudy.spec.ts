@@ -7,7 +7,7 @@ test.describe("Program of Study", () => {
     await adminPage.goto('/administration/programmes');
     await adminPage.waitForLoadState('networkidle');
 
-    await adminPage.locator('#create-program-btn').first().click();
+    await adminPage.getByTestId('create-program-btn').first().click();
     
     // expect the modal to be visible
     await expect(adminPage.locator('.modal-overlay')).toBeVisible();
