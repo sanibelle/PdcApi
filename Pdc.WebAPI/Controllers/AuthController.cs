@@ -33,12 +33,15 @@ namespace Pdc.WebAPI.Controllers
         {
             // Load trusted redirect URIs and default from configuration
             var allowed = (_configuration["Cors:AllowedOrigins"] ?? "")
-                                      .Split(',', StringSplitOptions.RemoveEmptyEntries);
+                                      .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
             var redirectUri = _configuration["DefaultRedirectUriAfterLogin"]
                                      ?? throw new InvalidOperationException("No default redirect URI configured.");
 
-            if (uri is not null
-                && allowed.Any(x => x.Contains(uri.Authority, StringComparison.OrdinalIgnoreCase)))
+            if (uri is { IsAbsoluteUri: true }
+                && allowed.Any(origin => Uri.TryCreate(origin, UriKind.Absolute, out var allowedUri)
+                    && allowedUri.Scheme.Equals(uri.Scheme, StringComparison.OrdinalIgnoreCase)
+                    && allowedUri.Host.Equals(uri.Host, StringComparison.OrdinalIgnoreCase)
+                    && allowedUri.Port == uri.Port))
             {
                 redirectUri = uri.ToString();
             }

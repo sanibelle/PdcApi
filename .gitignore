@@ -73,3 +73,7 @@ node_modules/
 # App Settings
 appsettings.*.json
 !appsettings.Test.json
+
+.claude/
+.codegraph/
+.mcp.json

@@ -5,7 +5,19 @@
       default: null,
     },
     displayMonth: { type: Boolean, default: false },
+    displayYearMonthDay: { type: Boolean, default: false },
   });
+
+  const format = computed<Intl.DateTimeFormatOptions>(() => {
+    if (props.displayYearMonthDay) {
+      return { day: '2-digit', month: '2-digit', year: 'numeric' };
+    }
+    if (props.displayMonth) {
+      return { day: 'numeric', month: 'long' };
+    }
+    return { day: 'numeric', month: 'numeric', year: 'numeric', hour: 'numeric', minute: 'numeric' };
+  });
+
   const displayedDate = computed(() => {
     if (!props.date) {
       return '';
@@ -14,7 +26,7 @@
     if (Number.isNaN(dateObj.getTime())) {
       return '';
     }
-    return dateObj.toLocaleDateString('fr-CA', props.displayMonth ? { day: 'numeric', month: 'long' } : { day: 'numeric', month: 'numeric', year: 'numeric', hour: 'numeric', minute: 'numeric' });
+    return dateObj.toLocaleDateString('fr-CA', format.value);
   });
 </script>
 
