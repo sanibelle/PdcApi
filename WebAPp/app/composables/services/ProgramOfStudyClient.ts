@@ -1,6 +1,7 @@
 import { useApi } from './ApiClient';
 
 export const useProgramOfStudyClient = () => {
+  const {} = utils;
   const fetchPrograms = async (): Promise<ProgramOfStudy[]> => {
     const api = useApi();
     const programs = await api.Get<ProgramOfStudy[]>('/ProgramOfStudy');
@@ -19,6 +20,7 @@ export const useProgramOfStudyClient = () => {
     if (program == null) {
       throw new Error(`Program with code ${code} not found`);
     }
+    program.publishedOn = parseDateOnlyAsLocal(program.publishedOn);
     program.publishedOn = new Date(program.publishedOn);
     return program;
   };

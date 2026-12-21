@@ -12,12 +12,14 @@ public class AuthControllerTest
 {
     [TestCase("https://example.com/path?next=1", true)]
     [TestCase("https://EXAMPLE.COM/other", true)]
+    [TestCase("https://example.com:443/path", true)]
     [TestCase("https://other.example.com:8443/path", true)]
+    [TestCase("https://third.example.com/path", true)]
     [TestCase("http://example.com/path", false)]
     [TestCase("https://example.com:8443/path", false)]
     [TestCase("https://ample.com/path", false)]
     [TestCase("https://example.com.evil.test/path", false)]
-    [TestCase("/relative", false)]
+    [TestCase("relative/path", false)]
     [TestCase(null, false)]
     public void Login_OnlyRedirectsToAllowedOrigins(string? requestedUri, bool isAllowed)
     {
@@ -25,7 +27,7 @@ public class AuthControllerTest
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
-                ["Cors:AllowedOrigins"] = " https://example.com , HTTPS://OTHER.EXAMPLE.COM:8443 ",
+                ["Cors:AllowedOrigins"] = " https://example.com:443 , HTTPS://OTHER.EXAMPLE.COM:8443 , https://third.example.com/configured/path , invalid ",
                 ["DefaultRedirectUriAfterLogin"] = defaultRedirect
             })
             .Build();

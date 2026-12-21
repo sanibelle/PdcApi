@@ -2,6 +2,7 @@ import { test, expect } from './test-fixtures';
 import { selectWithDataTestId } from './testUtils';
 
 test.describe("Program of Study", () => {
+    test.describe.configure({ mode: "default" });
   test('Creating a full valid program of study', async ({ adminPage }) => {
     await adminPage.goto('/administration/programmes');
     await adminPage.waitForLoadState('networkidle');

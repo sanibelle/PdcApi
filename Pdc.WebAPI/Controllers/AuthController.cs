@@ -38,7 +38,10 @@ namespace Pdc.WebAPI.Controllers
                                      ?? throw new InvalidOperationException("No default redirect URI configured.");
 
             if (uri is { IsAbsoluteUri: true }
-                && allowed.Contains($"{uri.Scheme}://{uri.Authority}", StringComparer.OrdinalIgnoreCase))
+                && allowed.Any(origin => Uri.TryCreate(origin, UriKind.Absolute, out var allowedUri)
+                    && allowedUri.Scheme.Equals(uri.Scheme, StringComparison.OrdinalIgnoreCase)
+                    && allowedUri.Host.Equals(uri.Host, StringComparison.OrdinalIgnoreCase)
+                    && allowedUri.Port == uri.Port))
             {
                 redirectUri = uri.ToString();
             }
