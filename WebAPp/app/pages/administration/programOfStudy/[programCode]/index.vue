@@ -49,7 +49,7 @@
 <template>
   <div v-if="programOfStudy">
     <CommonAtomsAButton
-      data-testid="create-competency-btn"
+      data-testid="update-program-btn"
       @click="handleUpdateProgramClick"
     >
       {{ t('updateButton') }}

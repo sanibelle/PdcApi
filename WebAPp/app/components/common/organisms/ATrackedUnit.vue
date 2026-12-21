@@ -7,7 +7,7 @@
   });
 
   const unit = computed(() => {
-    const totalHours = props.weighting.theoryHours.value + props.weighting.laboratoryHours.value + props.weighting.personnalWorkHours.value;
+    const totalHours = +props.weighting.theoryHours.value + +props.weighting.laboratoryHours.value + +props.weighting.personnalWorkHours.value;
     if (totalHours === 0) return 0;
     return (totalHours / 3).toFixed(2);
   });

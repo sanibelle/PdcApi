@@ -3,8 +3,6 @@ import { test, expect } from "./test-fixtures";
 
 
 test.describe("ministerial competency", () => {
-  test.describe.configure({ mode: "serial" });
-
   test("Creating a full valid ministerial competency", async ({
     adminPage,
   }) => {

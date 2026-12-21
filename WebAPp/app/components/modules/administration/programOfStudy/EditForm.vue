@@ -59,7 +59,7 @@
         :label="t('programName')"
         :placeholder="t('programNamePlaceholder')"
         :min="2"
-        :max="50"
+        :max="250"
         :required="true"
       />
       <FormASelectInput
