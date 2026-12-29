@@ -129,10 +129,9 @@ internal class CourseFrameworkRepository(
 
     public async Task DeleteById(Guid courseFramekworkId)
     {
-        CourseFrameworkEntity courseFramekwork = await FindEntityById(courseFramekworkId);
+        CourseFrameworkEntity courseFramekwork = await FindEntityById(courseFramekworkId, asNoTracking: false);
         context.Remove(courseFramekwork);
         await context.SaveChangesAsync();
-
     }
 
     public async Task<CourseFramework> UpdateUntrackedChangeable(CourseFramework courseFramework)
@@ -167,7 +166,6 @@ internal class CourseFrameworkRepository(
         }
 
         return await query
-            .AsNoTracking()
             .Include(x => x.Code)
             .Include(x => x.Name)
             .Include(x => x.Semester)

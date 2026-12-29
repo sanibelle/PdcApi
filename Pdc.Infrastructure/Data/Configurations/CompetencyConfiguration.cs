@@ -17,6 +17,10 @@ public class CompetencyConfiguration : IEntityTypeConfiguration<CompetencyEntity
             .WithOne(x => x.Competency)
             .HasForeignKey("CompetencyId");
 
+        builder.HasMany(x => x.RealisationContexts)
+            .WithOne(x => x.Competency)
+            .HasForeignKey("CompetencyCode");
+
         builder.HasOne(x => x.Units)
             .WithMany()
             .HasForeignKey(x => x.UnitsId)

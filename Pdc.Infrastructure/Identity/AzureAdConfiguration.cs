@@ -145,17 +145,16 @@ public static class AzureAdConfiguration
             throw new AuthException("Failed to find the azureAdClaimTypes object id");
         }
 
-        userManager.GetUsersInRoleAsync(Roles.Admin).GetAwaiter().GetResult(); // Ensure roles are loaded
-
         IdentityUserEntity? user = await userManager.FindByLoginAsync("AzureAD", objectId);
         if (user == null)
         {
             string email = GetEmailFromClaims(context.Principal);
+            string username = GetUsernameFromClaims(context.Principal);
             string fullName = GetUserNameFromClaims(context.Principal);
 
             user = new IdentityUserEntity
             {
-                UserName = email,
+                UserName = username,
                 Email = email,
                 EmailConfirmed = true
             };
@@ -178,8 +177,14 @@ public static class AzureAdConfiguration
 
     private static string GetEmailFromClaims(ClaimsPrincipal principal)
     {
-        string[] keys = ["email", ClaimTypes.Email, "preferred_username", ClaimTypes.Upn, "upn"];
+        string[] keys = ["email", ClaimTypes.Email];
         return GetValueFromClaims(principal, keys, "@");
+    }
+
+    private static string GetUsernameFromClaims(ClaimsPrincipal principal)
+    {
+        string[] keys = ["username", ClaimTypes.Name, "preferred_username", ClaimTypes.Upn, "upn"];
+        return GetValueFromClaims(principal, keys);
     }
 
     private static string GetUserNameFromClaims(ClaimsPrincipal principal)
@@ -197,12 +202,20 @@ public static class AzureAdConfiguration
         }
     }
 
+    /// <summary>
+    /// Loops through the keys and returns the first occurence.
+    /// </summary>
+    /// <param name="principal"></param>
+    /// <param name="keys"></param>
+    /// <param name="shouldContains"></param>
+    /// <returns></returns>
+    /// <exception cref="ClaimNotFoundException"></exception>
     private static string GetValueFromClaims(ClaimsPrincipal principal, string[] keys, string? shouldContains = null)
     {
         string? value = null;
         foreach (string key in keys)
         {
-            value = principal.FindFirstValue(key) ?? principal.Claims.FirstOrDefault(x => x.Type ==key)?.Value;
+            value = principal.FindFirstValue(key) ?? principal.Claims.FirstOrDefault(x => x.Type == key)?.Value;
             if (!string.IsNullOrEmpty(value) && (string.IsNullOrEmpty(shouldContains) || value.Contains(shouldContains)))
                 return value;
         }

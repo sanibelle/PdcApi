@@ -21,6 +21,9 @@ internal class CourseFramework : ISeeder<CourseFrameworkEntity>
             .WithName("Seededcourseframework")
             .Build();
 
+        courseFrameworkEntity.CreatedBy = _context.Users.First();
+        courseFrameworkEntity.CreatedById = courseFrameworkEntity.CreatedBy.Id;
+
         await _context.CourseFrameworks.AddAsync(courseFrameworkEntity);
         await _context.SaveChangesAsync();
         return courseFrameworkEntity;

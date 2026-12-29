@@ -37,7 +37,7 @@ namespace Pdc.Infrastructure.Migrations
 
                     b.HasIndex("CourseFrameworkEntityId");
 
-                    b.ToTable("ChangeableEntityCourseFrameworkEntity");
+                    b.ToTable("ChangeableEntityCourseFrameworkEntity", (string)null);
                 });
 
             modelBuilder.Entity("CourseFrameworkEntityCourseFrameworkEntity", b =>
@@ -219,7 +219,7 @@ namespace Pdc.Infrastructure.Migrations
 
                     b.HasIndex("CourseFrameworkId");
 
-                    b.ToTable("CourseFrameworkCompetencyElements");
+                    b.ToTable("CourseFrameworkCompetencyElements", (string)null);
                 });
 
             modelBuilder.Entity("Pdc.Infrastructure.Entities.CourseFramework.CourseFrameworkCompetencyEntity", b =>
@@ -249,7 +249,7 @@ namespace Pdc.Infrastructure.Migrations
                     b.HasIndex("CourseFrameworkId", "CompetencyCode")
                         .IsUnique();
 
-                    b.ToTable("CourseFrameworkCompetencies");
+                    b.ToTable("CourseFrameworkCompetencies", (string)null);
                 });
 
             modelBuilder.Entity("Pdc.Infrastructure.Entities.CourseFramework.CourseFrameworkEntity", b =>
@@ -335,7 +335,7 @@ namespace Pdc.Infrastructure.Migrations
                     b.HasIndex("TheoryHoursId")
                         .IsUnique();
 
-                    b.ToTable("CourseFrameworks");
+                    b.ToTable("CourseFrameworks", (string)null);
                 });
 
             modelBuilder.Entity("Pdc.Infrastructure.Entities.CourseFramework.CourseFrameworkPerformanceCriteriaEntity", b =>
@@ -362,7 +362,7 @@ namespace Pdc.Infrastructure.Migrations
 
                     b.HasIndex("PerformanceCriteriaId");
 
-                    b.ToTable("CourseFrameworkPerformanceCriterias");
+                    b.ToTable("CourseFrameworkPerformanceCriterias", (string)null);
                 });
 
             modelBuilder.Entity("Pdc.Infrastructure.Entities.CourseFramework.ProgramOfStudyEntity", b =>
@@ -416,7 +416,7 @@ namespace Pdc.Infrastructure.Migrations
                     b.HasIndex("SpecificUnitsId")
                         .IsUnique();
 
-                    b.ToTable("ProgramOfStudies");
+                    b.ToTable("ProgramOfStudies", (string)null);
                 });
 
             modelBuilder.Entity("Pdc.Infrastructure.Entities.Identity.IdentityUserEntity", b =>
@@ -517,7 +517,7 @@ namespace Pdc.Infrastructure.Migrations
 
                     b.HasIndex("UnitsId");
 
-                    b.ToTable("Competencies");
+                    b.ToTable("Competencies", (string)null);
                 });
 
             modelBuilder.Entity("Pdc.Infrastructure.Entities.MinisterialSpecification.UnitsEntity", b =>
@@ -537,7 +537,7 @@ namespace Pdc.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Units");
+                    b.ToTable("Units", (string)null);
                 });
 
             modelBuilder.Entity("Pdc.Infrastructure.Entities.Version.ChangeDetailEntity", b =>
@@ -570,7 +570,7 @@ namespace Pdc.Infrastructure.Migrations
 
                     b.HasIndex("ChangeableId");
 
-                    b.ToTable("ChangeDetails");
+                    b.ToTable("ChangeDetails", (string)null);
                 });
 
             modelBuilder.Entity("Pdc.Infrastructure.Entities.Version.ChangeRecordEntity", b =>
@@ -624,7 +624,7 @@ namespace Pdc.Infrastructure.Migrations
 
                     b.HasIndex("ValidatedById");
 
-                    b.ToTable("ChangeRecords");
+                    b.ToTable("ChangeRecords", (string)null);
                 });
 
             modelBuilder.Entity("Pdc.Infrastructure.Entities.Version.ChangeableEntity", b =>
@@ -681,7 +681,7 @@ namespace Pdc.Infrastructure.Migrations
 
                     b.HasIndex("CreatedById");
 
-                    b.ToTable("ComplementaryInformations");
+                    b.ToTable("ComplementaryInformations", (string)null);
                 });
 
             modelBuilder.Entity("Pdc.Infrastructure.Entities.CourseFramework.ContentElementEntity", b =>
@@ -699,7 +699,7 @@ namespace Pdc.Infrastructure.Migrations
 
                     b.HasIndex("CourseFrameworkPerformanceCriteriaId");
 
-                    b.ToTable("ContentElements");
+                    b.ToTable("ContentElements", (string)null);
                 });
 
             modelBuilder.Entity("Pdc.Infrastructure.Entities.CourseFramework.CourseFrameworkChangeableEntity", b =>
@@ -711,7 +711,7 @@ namespace Pdc.Infrastructure.Migrations
 
                     b.HasIndex("CourseFrameworkId");
 
-                    b.ToTable("CourseFrameworkChangeableEntity");
+                    b.ToTable("CourseFrameworkChangeableEntity", (string)null);
                 });
 
             modelBuilder.Entity("Pdc.Infrastructure.Entities.MinisterialSpecification.CompetencyElementEntity", b =>
@@ -726,7 +726,7 @@ namespace Pdc.Infrastructure.Migrations
 
                     b.HasIndex("CompetencyId");
 
-                    b.ToTable("CompetencyElements");
+                    b.ToTable("CompetencyElements", (string)null);
                 });
 
             modelBuilder.Entity("Pdc.Infrastructure.Entities.MinisterialSpecification.PerformanceCriteriaEntity", b =>
@@ -741,7 +741,7 @@ namespace Pdc.Infrastructure.Migrations
 
                     b.HasIndex("CompetencyElementId");
 
-                    b.ToTable("PerformanceCriterias");
+                    b.ToTable("PerformanceCriterias", (string)null);
                 });
 
             modelBuilder.Entity("Pdc.Infrastructure.Entities.MinisterialSpecification.RealisationContextEntity", b =>
@@ -753,7 +753,7 @@ namespace Pdc.Infrastructure.Migrations
 
                     b.HasIndex("CompetencyCode");
 
-                    b.ToTable("RealisationContexts");
+                    b.ToTable("RealisationContexts", (string)null);
                 });
 
             modelBuilder.Entity("ChangeableEntityCourseFrameworkEntity", b =>

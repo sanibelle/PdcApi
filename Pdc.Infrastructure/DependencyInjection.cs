@@ -1,5 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Diagnostics;
+﻿using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Pdc.Domain.Interfaces.Repositories;
@@ -23,13 +23,19 @@ public static class DependencyInjection
        IConfiguration configuration)
     {
         string? connectionString = configuration.GetConnectionString("DefaultConnection");
-        if (!string.IsNullOrEmpty(connectionString) && connectionString.Contains("mode=memory"))
+        if (!string.IsNullOrEmpty(connectionString) && connectionString.Contains("mode=memory", StringComparison.OrdinalIgnoreCase))
         {
-            services.AddDbContext<AppDbContext>(options =>
+            services.AddSingleton<SqliteConnection>(_ =>
             {
+                SqliteConnection keepAlive = new(connectionString);
+                keepAlive.Open();
+                return keepAlive;
+            });
+            services.AddDbContext<AppDbContext>((sp, options) =>
+            {
+                _ = sp.GetRequiredService<SqliteConnection>(); // ensure the keep-alive is open before any scoped connection
                 options.UseLazyLoadingProxies()
-                    .UseInMemoryDatabase("TestDataBase")
-                    .ConfigureWarnings(w => w.Ignore(InMemoryEventId.TransactionIgnoredWarning)) // used to prevent break on BeginTransaction calls
+                    .UseSqlite(connectionString)
                     .EnableSensitiveDataLogging();
             });
         }

@@ -197,6 +197,9 @@ internal class CompetencyRepository(
     {
         CompetencyEntity? entity = await context.Competencies
             .Include(x => x.ProgramOfStudy)
+            .Include(x => x.RealisationContexts)
+            .Include(x => x.CompetencyElements)
+                .ThenInclude(ce => ce.PerformanceCriterias)
             .SingleOrDefaultAsync(x => x.Code == competencyCode && x.ProgramOfStudy.Code == programOfStudyCode)
             ?? throw new NotFoundException(nameof(CompetencyEntity), competencyCode);
 
@@ -204,7 +207,7 @@ internal class CompetencyRepository(
         await context.SaveChangesAsync();
     }
 
-    // XXX Question client: Est-ce qu'une compétence peut avoir le même code dans un autre programme?
+    // XXX Question client: Est-ce qu'une compï¿½tence peut avoir le mï¿½me code dans un autre programme?
     public async Task<MinisterialCompetency> FindByCode(string competencyCode)
     {
         CompetencyEntity entity = await FindDetailedEntityByCode(competencyCode);
